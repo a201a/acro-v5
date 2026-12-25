@@ -18,6 +18,7 @@ try {
   page.on("pageerror", error => pageErrors.push(error.message));
   await page.goto("http://127.0.0.1:4173", { waitUntil: "domcontentloaded" });
   await page.locator("#source").waitFor();
+  await page.waitForFunction(() => document.querySelector("#lib")?.textContent === "جاهزة", null, { timeout: 45000 });
   assert.match(await page.locator("body").innerText(), /المشاهدة عبر شبكة الأقران/);
   assert.ok((await page.locator("#source").inputValue()).includes("Sintel"), "Sintel magnet must be the default source");
   for (const id of ["v", "play", "seek", "start", "stop", "peers", "down", "up", "received", "lib", "rtc", "phase", "filename"]) {
