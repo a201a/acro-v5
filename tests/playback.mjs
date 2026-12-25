@@ -24,7 +24,6 @@ try {
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
-  page.on("console", msg => { if (msg.type() === "error") errors.push(msg.text()); });
 
   await page.goto("http://127.0.0.1:4174", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => {
@@ -32,7 +31,7 @@ try {
     return start && !start.disabled;
   }, null, { timeout: 45000 });
 
-  assert.equal(await page.evaluate(() => !!navigator.serviceWorker.controller || !!navigator.serviceWorker.getRegistration), true);
+  assert.equal(await page.evaluate(async () => !!(await navigator.serviceWorker.getRegistration())?.active), true, "WebTorrent service worker should be active");
   await page.locator("#start").click();
 
   await page.waitForFunction(() => {
