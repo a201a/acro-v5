@@ -1,0 +1,9 @@
+{
+  "name": "p2p-video-player",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:smoke": "node tests/smoke.mjs"
+  }
+}
