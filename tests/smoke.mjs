@@ -4,7 +4,14 @@ import { readFile } from "node:fs/promises";
 import { chromium } from "playwright";
 
 const html = await readFile(new URL("../index.html", import.meta.url));
+const sw = await readFile(new URL("../sw.js", import.meta.url));
 const server = createServer((req, res) => {
+  const path = new URL(req.url, "http://127.0.0.1:4173").pathname;
+  if (path === "/sw.js") {
+    res.writeHead(200, { "content-type": "text/javascript; charset=utf-8", "service-worker-allowed": "/" });
+    res.end(sw);
+    return;
+  }
   res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
   res.end(html);
 });
