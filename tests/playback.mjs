@@ -71,7 +71,8 @@ try {
           file: document.querySelector("#filename")?.textContent,
           peers: document.querySelector("#peers")?.textContent,
           received: document.querySelector("#received")?.textContent,
-          video: (() => { const v=document.querySelector("#v"); return v ? {readyState:v.readyState, networkState:v.networkState, currentTime:v.currentTime, error:v.error?.code} : null; })()
+          video: (() => { const v=document.querySelector("#v"); return v ? {readyState:v.readyState, networkState:v.networkState, currentTime:v.currentTime, error:v.error?.code} : null; })(),
+          torrentDebug: window.__p2pDebug || null
         })));
       } catch {}
     }
